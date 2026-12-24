@@ -51,14 +51,15 @@
   /* 랜딩 콘텐츠 (임시) */
   .landing{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity 1.2s ease .2s}
   .out .landing,.done .landing{opacity:1;pointer-events:auto}
-  .tagline{position:absolute;left:clamp(20px,4vw,64px);bottom:clamp(28px,7vh,80px);max-width:22em}
-  .tagline h1{font-weight:700;font-size:clamp(21px,2vw,30px);line-height:1.4;letter-spacing:-.03em}
+  .tagline{position:absolute;left:clamp(20px,4vw,64px);bottom:clamp(28px,7vh,80px)}
+  .tagline h1{white-space:nowrap;font-weight:700;font-size:clamp(25px,2.7vw,44px);line-height:1.36;letter-spacing:-.03em}
   .landing > *{opacity:0;transform:translateY(12px);transition:opacity .9s ease,transform .9s ease}
   .out .landing > *,.done .landing > *{opacity:1;transform:none}
   .out .tagline{transition-delay:.5s}
 
   @media (max-aspect-ratio:4/5){
     .tagline{bottom:auto;top:calc(clamp(20px,4vh,48px) + 56px)}
+    .tagline h1{font-size:clamp(25px,6.6vw,44px)}
     /* 세로 화면: 로봇을 키우고 글씨는 머리 위 한 줄로 */
     .stage{width:190vw;height:106.875vw;left:-45vw;bottom:0}
     .hello{left:23.6%;top:-12%;width:28.5%;height:16.9%;--to:translate(18%,235%) scale(.8)}
@@ -426,6 +427,16 @@
     timers.push(setTimeout(finish, DONE_AT));
   }
 
+  // 인트로 다시 보기
+  function replay(){
+    timers.forEach(clearTimeout); timers = [];
+    root.classList.remove('is-sub','play','out','done','scrolled');
+    if (location.hash && location.hash !== '#home') location.hash = 'home';
+    scrollTo({top:0, behavior:'instant'});
+    void root.offsetWidth;
+    start();
+  }
+
   // 이미지가 다 준비된 뒤에 시작 (끊김 방지)
   const imgs = [...document.querySelectorAll('.layer')];
   const bg = new Image(); bg.src = 'assets/bg.jpg';
@@ -484,10 +495,9 @@
   // 첫 화면을 지나면 상단바에 배경을 깐다
   const bar = () => root.classList.toggle('scrolled', !root.classList.contains('is-sub') && scrollY > innerHeight - 80);
   addEventListener('scroll', bar, {passive:true});
-  // 로고: 항상 랜딩 맨 위로. (뒤로 가기는 보던 엑기스 위치로)
+  // 로고: 랜딩 맨 위로 가서 인트로 다시 보기. (뒤로 가기는 보던 엑기스 위치로)
   document.querySelector('.logo').addEventListener('click', e => {
-    homeY = 0;
-    if (!root.classList.contains('is-sub')){ e.preventDefault(); page(0); }
+    e.preventDefault(); homeY = 0; replay();
   });
   history.scrollRestoration = 'manual';
 
