@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <script src="static.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>포코 온보딩</title>
+  <link rel="stylesheet" href="onboarding.css?v=76">
+  <script>
+    // 무료 테스트 모드: ?demo=1 로 열면 채팅 화면까지 이어져요(끄기 ?demo=0)
+    (function () { try { var q = new URLSearchParams(location.search).get('demo'); if (q === '1') sessionStorage.setItem('pocoDemo', '1'); if (q === '0') sessionStorage.removeItem('pocoDemo');
+      if (sessionStorage.getItem('pocoDemo') === '1') document.addEventListener('DOMContentLoaded', function () { var b = document.createElement('div'); b.textContent = '테스트 모드 (무료)'; b.style.cssText = 'position:fixed;top:8px;right:8px;z-index:99;background:#141516;color:#fff;font:600 12px sans-serif;padding:5px 10px;border-radius:99px;opacity:.8;pointer-events:none'; document.body.append(b); }); } catch (e) {} })();
+  </script>
+  <script src="assets/poco-loading.js?v=2"></script>
+  <script src="compat.js"></script><script src="pin.js"></script><script type="module" src="scripts/onboarding.mjs?v=60"></script>
+</head>
+<body>
+  <button class="fullscreen-toggle" type="button" aria-label="전체화면 보기" title="전체화면 보기" hidden>
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/>
+    </svg>
+  </button>
+  <main aria-label="포코 온보딩">
+    <section class="screen welcome" data-screen="welcome" aria-label="포코 시작">
+      <p class="eyebrow" data-node-id="1717:837">우리 아이만을 위한 AI 돌봄 파트너, POCO</p>
+      <h1 data-node-id="1165:890">아이의 하루하루가 성장으로 이어지도록,<br>포코와 함께하는 새로운 돌봄을 시작해 보세요.</h1>
+      <button class="glass start hi-btn" type="button" data-next data-node-id="1717:897">세팅 시작하기</button>
+    </section>
+    <section class="screen information" data-screen="introduction" aria-label="포코 소개" hidden>
+      <div class="copy" data-node-id="1165:912">
+        <h1>안녕하세요! 지금부터 포코의 설정을 시작할게요.</h1>
+        <p>포코는 아이의 하루를 함께하며, 학교에서 배운 내용을<br>즐거운 놀이와 새로운 경험으로 이어주는 AI 교육·돌봄 파트너예요.</p>
+      </div>
+      <button class="glass arrow" type="button" data-next aria-label="다음">
+        <img class="arrow-default" src="assets/arrow-default.svg" alt="">
+        <img class="arrow-active" src="assets/arrow-active.svg" alt="">
+      </button>
+    </section>
+    <section class="screen information preset" data-screen="preset" aria-label="간이 테스트 안내" hidden>
+      <div class="preset-loading" aria-hidden="true">
+        <poco-loading class="analyzing-eyes"></poco-loading>
+        <p class="analysis-status">미리 전해 주신 설정을 확인하고 있어요···</p>
+      </div>
+      <div class="copy">
+        <h1>미리 전해 주신 설정을 확인했어요.</h1>
+        <p>포코는 원래 깊이 있는 질문으로 보호자님의 가치관을 살피고,<br>그 결과에 맞춰 아이의 돌봄 목표를 정해요.</p>
+        <p>오늘은 간단한 테스트를 원하셔서,<br>꼭 필요한 아홉 가지 상황만 골라 여쭤볼게요.</p>
+      </div>
+      <button class="glass arrow" type="button" data-next aria-label="다음">
+        <img class="arrow-default" src="assets/arrow-default.svg" alt="">
+        <img class="arrow-active" src="assets/arrow-active.svg" alt="">
+      </button>
+    </section>
+    <section class="screen information" data-screen="instructions" aria-label="돌봄 가치관 테스트 안내" hidden>
+      <div class="copy" data-node-id="1356:245">
+        <h1>이제 돌봄 가치관 테스트를 시작할게요.</h1>
+        <p>평소 아이와 함께하는 모습을 떠올리며,<br>아이를 대하는 태도와 중요하게 생각하는 가치를 바탕으로 응답해 주세요.</p>
+        <p>응답을 바탕으로 포코가 아이와 소통하고 배움과 성장을 지원하는 방식을 설정해요.</p>
+      </div>
+      <button class="glass arrow" type="button" data-next aria-label="다음">
+        <img class="arrow-default" src="assets/arrow-default.svg" alt="">
+        <img class="arrow-active" src="assets/arrow-active.svg" alt="">
+      </button>
+    </section>
+    <section class="screen survey" data-screen="survey" aria-label="돌봄 가치관 테스트" hidden>
+      <h1 class="survey-title" data-node-id="1371:309">❶  돌봄 가치관 테스트   |    <span id="question-number">1</span> / 9</h1>
+      <p class="survey-instruction" data-node-id="1371:310">아이와 이런 상황이 생겼을 때, 보호자님과 가장 가까운 행동을 골라 주세요.</p>
+      <p class="question" id="question" tabindex="-1" data-node-id="1371:308"></p>
+      <div class="options" id="choices" role="group" aria-label="행동 선택" data-node-id="1371:311"></div>
+      <button class="glass arrow" id="survey-next" type="button" aria-label="다음" disabled>
+        <img class="arrow-default" src="assets/arrow-default.svg" alt="">
+        <img class="arrow-active" src="assets/arrow-active.svg" alt="">
+      </button>
+    </section>
+    <section class="screen goals" data-screen="goals" data-node-id="1371:270" aria-label="맞춤형 학습 목표 설정 1단계" hidden>
+      <h1 class="goal-title" tabindex="-1" data-node-id="1371:272">❷  맞춤형 학습 목표 설정   |    1 / 2</h1>
+      <div class="goal-grid" id="goal-options" role="group" aria-label="길러주고 싶은 역량"></div>
+      <p class="goal-instruction" data-node-id="1371:273">우리 아이가 포코와 함께 어떤 경험을 더 많이 해보면 좋을까요?<br>아이에게 길러주고 싶은 역량을 3개 골라 주세요.</p>
+      <button class="glass arrow" id="goal-next" type="button" aria-label="다음" data-node-id="1371:271" disabled>
+        <img class="arrow-default" src="assets/arrow-default.svg" alt="">
+        <img class="arrow-active" src="assets/arrow-active.svg" alt="">
+      </button>
+    </section>
+    <section class="screen goals priority" data-screen="priority" data-node-id="1371:367" aria-label="맞춤형 학습 목표 설정 2단계" hidden>
+      <h1 class="goal-title" tabindex="-1" data-node-id="1371:369">❷  맞춤형 학습 목표 설정   |    2 / 2</h1>
+      <div class="goal-grid" id="priority-options" role="group" aria-label="최우선 역량"></div>
+      <p class="goal-instruction" data-node-id="1371:370">선택한 세 가지 중에서 가장 중요하게 생각하는 것은 무엇인가요?<br>아이에게 우선적으로 길러주었으면 하는 역량을 하나 선택해 주세요.</p>
+      <button class="glass arrow" id="priority-next" type="button" aria-label="결과 확인하기" data-node-id="1371:368" disabled>
+        <img class="arrow-default" src="assets/arrow-default.svg" alt="">
+        <img class="arrow-active" src="assets/arrow-active.svg" alt="">
+      </button>
+    </section>
+    <section class="screen analyzing" data-screen="analyzing" data-node-id="1387:430" aria-label="돌봄 테스트 분석" hidden>
+      <poco-loading class="analyzing-eyes" data-node-id="1421:481"></poco-loading>
+      <p id="analysis-status" class="analysis-status" tabindex="-1" role="status" data-node-id="1387:432">결과를 분석 중입니다···</p>
+      <button class="glass analysis-retry" id="analysis-retry" type="button" hidden>다시 시도하기</button>
+    </section>
+    <section class="screen results" data-screen="result" data-node-id="1407:455" aria-labelledby="result-heading" hidden>
+      <div class="result-hero">
+        <h1 class="result-label" id="result-heading" tabindex="-1" data-node-id="1407:456">결과가 나왔어요. 함께 확인해 보세요!</h1>
+        <p class="result-intro" data-node-id="1410:467">보호자님의 테스트 결과를 분석해 본 결과...</p>
+        <div class="result-profile">
+          <h2 id="result-type" data-node-id="1410:466"></h2>
+          <p id="result-description" data-node-id="1410:468"></p>
+        </div>
+      </div>
+      <section class="result-section" aria-labelledby="spectrum-title">
+        <p class="result-label" data-node-id="1421:488" aria-hidden="true">결과가 나왔어요. 함께 확인해 보세요!</p>
+        <h2 class="result-section-title" id="spectrum-title">돌봄 가치관</h2>
+        <ul class="result-spectrum" id="result-spectrum"></ul>
+        <div class="result-numbers" id="result-numbers"></div>
+      </section>
+      <section class="result-section result-text" aria-labelledby="result-direction-title">
+        <p class="result-label" aria-hidden="true">결과가 나왔어요. 함께 확인해 보세요!</p>
+        <h2 class="result-section-title" id="result-direction-title">포코의 종합 지원 방향</h2>
+        <div class="result-body" id="result-direction"></div>
+      </section>
+      <section class="result-section result-text" aria-labelledby="result-intervention-title">
+        <p class="result-label" aria-hidden="true">결과가 나왔어요. 함께 확인해 보세요!</p>
+        <h2 class="result-section-title" id="result-intervention-title">포코의 구체적인 개입 방식</h2>
+        <div class="result-body" id="result-intervention"></div>
+      </section>
+      <section class="result-section result-goals" aria-labelledby="result-goals-title">
+        <p class="result-label" data-node-id="1421:489" aria-hidden="true">결과가 나왔어요. 함께 확인해 보세요!</p>
+        <h2 class="result-section-title" id="result-goals-title">우리 아이의 맞춤형 학습 목표</h2>
+        <div class="result-goal-grid" id="result-goal-grid"></div>
+      </section>
+      <section class="result-section result-detail" id="result-detail" aria-live="polite" hidden>
+        <h2 class="result-section-title" id="detail-title"></h2>
+        <div id="detail-body"></div>
+        <button class="glass" id="detail-close" type="button">결과지로 돌아가기</button>
+      </section>
+      <div class="result-actions">
+        <button class="glass" id="reason-open" type="button">이렇게 해석한 이유</button>
+        <button class="glass" id="evidence-open" type="button">연구 근거 보기</button>
+        <button class="glass" id="edit-answers" type="button">수정하기</button>
+        <a class="glass chat-link" id="proceed" href="/poco-portfolio/test/chat.html">진행하기</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

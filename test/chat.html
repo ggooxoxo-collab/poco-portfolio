@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <script src="static.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>포코</title>
+  <link rel="stylesheet" href="chat.css?v=68">
+  <script src="/poco-portfolio/test/assets/poco-loading.js?v=2"></script>
+  <script type="module" src="chat.js?v=74"></script>
+</head>
+<body data-audience="parent">
+  <main aria-label="포코">
+    <section class="screen survey" id="talk" aria-label="포코 진행 화면">
+      <h1 class="survey-title"><span id="badge">보호자 화면</span>   |    <span id="step">시작</span></h1>
+      <div id="log" class="stage" aria-live="polite"></div>
+      <div id="choices" class="glass bar choices" role="group" aria-label="선택" hidden></div>
+      <form id="composer" autocomplete="off" hidden>
+        <div class="glass bar composer">
+          <textarea id="input" inputmode="none" name="poco-child-answer" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore rows="1" placeholder="여기에 입력해 주세요" aria-label="메시지 입력" maxlength="2000"></textarea>
+          <button type="button" id="mic" aria-label="음성으로 입력하기" title="음성으로 입력하기"><svg class="wave" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4M7.5 7v10M12 4v16M16.5 7v10M21 10v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        </div>
+        <button class="glass arrow" id="send" type="submit" aria-label="다음" disabled>
+          <img class="arrow-default" src="assets/arrow-default.svg" alt="">
+          <img class="arrow-active" src="assets/arrow-active.svg" alt="">
+        </button>
+      </form>
+      <p id="notice" class="hint" role="status" hidden></p>
+      <button type="button" id="back" class="restart back" hidden>← 이전으로</button>
+      <button type="button" id="restart" class="restart">처음으로</button>
+    </section>
+
+    <section class="screen results" id="report" hidden aria-label="보호자 리포트">
+      <article id="report-body"></article>
+    </section>
+
+    <section class="screen welcome" id="handoff" hidden aria-live="polite">
+      <h1 id="handoff-title"></h1>
+      <p id="handoff-text"></p>
+      <button type="button" id="handoff-ok" class="glass start"></button>
+    </section>
+  </main>
+</body>
+</html>
