@@ -806,3 +806,9 @@ body.play-live .msg.bot h3 { font-size: 1em; margin: 0 0 .5em; }
 .rs.rs-parent .rs-more .rs-sec { margin-bottom: calc(64 * var(--unit)); }
 .rs.rs-parent .rs-more .rs-rich p, .rs.rs-parent .rs-more .rs-rich li { overflow-wrap: anywhere; word-break: keep-all; }
 .rs.rs-parent > .rs-card { align-self: start; position: static !important; justify-content: flex-start; } /* 스크롤해도 따라오던(sticky) 카드가 아래 상세 내용과 겹쳐서 고정을 풀었어요 */
+
+/* 주문서 장면: 곰곰 아저씨 얼굴이 잘리지 않게 */
+img[src*="88c33ce95e5715d5"]{object-position:50% 15%!important}
+
+/* 학교 이야기 화면: 아래 버튼이 화면 밖으로 잘리지 않게 조금 올려요 */
+@media (orientation:landscape){.rs:not(:has(.rs-more)) .rs-foot{transform:translateY(-3.2vw)}}

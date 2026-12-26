@@ -185,7 +185,7 @@ function addBubble(role, text, images = [], keep = false) {
   bubble.dataset.len = size <= 60 ? 'short' : size <= 140 ? 'medium' : 'long';
   if (text) { const body = document.createElement('div'); renderRich(body, text); bubble.append(body); }
   for (const image of images) {
-    if (!/^(\/poco-portfolio\/test\/poco-scenes\/q[1-5]\.jpg|data:image\/jpeg;base64,[A-Za-z0-9+/=]+)$/.test(image.src)) continue;
+    if (!/^(\/poco-portfolio\/test\/(?:poco-scenes\/q[1-5]|play-img\/[0-9a-f]{16})\.jpg|data:image\/jpeg;base64,[A-Za-z0-9+/=]+)$/.test(image.src)) continue;
     const img = document.createElement('img');
     img.src = image.src;
     img.alt = image.alt || '그림';
@@ -390,7 +390,7 @@ function reveal(data, nextPhase) {
   for (const image of data.images || []) if (image.src && !play.gallery.includes(image.src) && image.src.startsWith('data:')) play.gallery.push(image.src);
   if (nextPhase === 'STEP5_PARENT_REPORT') { showReportWithLoading(data, nextPhase, messages.length); return; }
   show(data, nextPhase, messages.length);
-  data.illustration = '';
+  if (data.illustration) loadIllustration(data);
   // 놀이 중에는 화면에 적힌 문장을 빠짐없이 그대로 말해요(요약된 speech 대신 화면 글 전체).
   // 학교 리포트(배운 내용 카드)는 항목을 하나하나 읽지 않고 “이걸로 진행할까?”만 말해요.
   const spoken = (nextPhase === 'STEP1_REPORT' || phase === 'STEP1_REPORT') ? '이걸로 진행할까?' : PLAY.test(nextPhase || '') && data.text ? screenSpeech(data.text) : data.speech?.text;
@@ -414,7 +414,7 @@ async function sceneHash(scene) {
 }
 async function fetchScene(scene) {
   try {
-    const url = `/play-img/${await sceneHash(scene)}.jpg`;
+    const url = `/poco-portfolio/test/play-img/${await sceneHash(scene)}.jpg`;
     const r = await fetch(url);
     if (r.ok && /image/.test(r.headers.get('content-type') || '')) return url;
   } catch {}
@@ -567,6 +567,7 @@ function show(data, nextPhase, length) {
   if (data.board) bubble.append(buildBoard(data.board, data.images?.[0]?.src || play.gallery.at(-1) || ''));
   input.placeholder = phase === 'STEP1_INPUT' ? '오늘 배운 걸 자유롭게 말해줘' : '여기에 입력해 주세요'; // 이름 칸 안내가 남지 않게
   showChoices(data.choices, phase === 'STEP4_FINISH' ? finishButton() : undefined, data.notes || []);
+  if (data.choiceScenes?.length && (data.choices || []).length) loadChoiceThumbs(data.choiceScenes, data);
   if (data.board) form.hidden = true; // 놀이판은 끌어다 놓기로 답해요(입력창 필요 없음)
   // 선택지가 있어도 직접 쓰고 싶을 때를 위해 ‘직접 쓸래’를 항상 보여 줘요.
   if (false) {
